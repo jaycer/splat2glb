@@ -2,12 +2,16 @@
 
 A phone Gaussian-splat scan goes in. A low-poly, flat-shaded GLB comes out — a few hundred to a few thousand triangles, in flat colour groups, small enough to ship on a web page. No dependencies, in Node or in a browser.
 
-| the capture, off the phone | the model, after conversion |
-|---|---|
-| ![the scan](docs/pig-scan.png) | ![the model](docs/pig-mesh.png) |
-| 30,555 splats, 663KB `.spz` | 3,000 triangles, 30KB GLB |
+| off the phone | hand-cleaned | converted |
+|---|---|---|
+| ![the raw capture](docs/pig-scan.png) | ![the cleaned cloud](docs/pig-cleaned.png) | ![the model](docs/pig-mesh.png) |
+| 30,555 splats, 663KB `.spz` | 28,057 splats | 3,000 triangles, 30KB GLB |
 
-Same object, same camera. Note the haze drifting below the pig in the left-hand frame: that is what a phone scanner leaves in the air around its subject, and **there is a manual step between these two pictures**. Scaniverse ships a fair amount of noise, some of it too close to the object for any threshold to separate, so the cloud was hand-cleaned before conversion — twice, for the model shown. This tool converts; it does not pretend to clean. See [what is not new here](#what-is-not-new-here) for the tool to clean with.
+Same object, same camera, same lights.
+
+**The middle panel is a manual step, and it is not optional.** A phone scanner leaves low-confidence haze in the air around its subject — visible in the left frame as the drift below the pig — and haze bracketed as geometry is a model wearing a fur coat. Erasing it by hand took out **8% of the splats and 17mm of the bounding box**: 219mm on the longest side before, 202mm after, against a pig that really is 200mm. Almost everything removed was air. This tool converts; it does not clean. Use [SuperSplat](https://github.com/playcanvas/supersplat) for that.
+
+**And cleaning does not fix everything, which `--check` will tell you before you waste a conversion on it.** This capture has a genuine hollow in the pig's back where the orbit was thin, and it survives the clean: 43mm of relief before, 39mm after, both flagged. Erasing cannot add geometry the capture never saw. The only fix is to reshoot that arc.
 
 ## The numbers
 
