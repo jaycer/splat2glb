@@ -2,15 +2,12 @@
 
 A phone Gaussian-splat scan goes in. A low-poly, flat-shaded GLB comes out — a few hundred to a few thousand triangles, in flat colour groups, small enough to ship on a web page. No dependencies, in Node or in a browser.
 
-<!--
-IMAGE SLOT, top of README. Two renders, side by side:
-  docs/pig-scan.png   the splat cloud as captured (30,555 splats)
-  docs/pig-mesh.png   the converted model (3,000 triangles, 30KB)
-Then swap this comment for:
-  | ![the scan](docs/pig-scan.png) | ![the model](docs/pig-mesh.png) |
-  |---|---|
-  | 30,555 splats, 663KB | 3,000 triangles, 30KB |
--->
+| the capture, off the phone | the model, after conversion |
+|---|---|
+| ![the scan](docs/pig-scan.png) | ![the model](docs/pig-mesh.png) |
+| 30,555 splats, 663KB `.spz` | 3,000 triangles, 30KB GLB |
+
+Same object, same camera. Note the haze drifting below the pig in the left-hand frame: that is what a phone scanner leaves in the air around its subject, and **there is a manual step between these two pictures**. Scaniverse ships a fair amount of noise, some of it too close to the object for any threshold to separate, so the cloud was hand-cleaned before conversion — twice, for the model shown. This tool converts; it does not pretend to clean. See [what is not new here](#what-is-not-new-here) for the tool to clean with.
 
 ## The numbers
 
@@ -59,7 +56,7 @@ git clone https://github.com/jaycer/splat2glb && cd splat2glb
 npm test                      # builds a synthetic scan and converts it, no scan of your own required
 ```
 
-Then, on a real capture:
+Then, on a real capture — after cleaning the haze off it, which is a separate job and a manual one:
 
 ```sh
 node splat2glb.mjs --in ~/Downloads/scan.spz --out model.glb --up +x --tris 800
