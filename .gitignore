@@ -1,0 +1,5 @@
+node_modules/
+tmp/
+*.glb
+!docs/*.glb
+.DS_Store

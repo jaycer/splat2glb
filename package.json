@@ -1,0 +1,23 @@
+{
+  "name": "splat2glb",
+  "version": "0.1.0",
+  "description": "Convert a phone Gaussian-splat scan into a low-poly, flat-shaded GLB small enough to ship on a web page. No dependencies.",
+  "type": "module",
+  "bin": { "splat2glb": "./splat2glb.mjs" },
+  "main": "./lib/index.mjs",
+  "exports": {
+    ".": "./lib/index.mjs",
+    "./build": "./lib/build.js",
+    "./wrap": "./lib/wrap.js"
+  },
+  "files": ["splat2glb.mjs", "lib/", "tools/", "README.md", "LICENSE"],
+  "scripts": {
+    "fixture": "node tools/make-splat-fixture.mjs --out tmp/fixture.ply --fuzz 0.004",
+    "test": "node tools/selftest.mjs"
+  },
+  "keywords": ["gaussian-splatting", "3dgs", "splat", "mesh", "glb", "gltf", "low-poly", "surface-nets", "decimation", "spz", "ply", "photogrammetry", "3d-scanning"],
+  "author": "Jayce Renner",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "repository": { "type": "git", "url": "git+https://github.com/jaycer/splat2glb.git" }
+}
