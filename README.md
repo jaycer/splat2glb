@@ -4,7 +4,7 @@ A phone Gaussian-splat scan goes in. A low-poly, flat-shaded GLB comes out — a
 
 | off the phone | hand-cleaned | converted |
 |---|---|---|
-| ![the raw capture](docs/pig-scan.png) | ![the cleaned cloud](docs/pig-cleaned.png) | ![the model](docs/pig-mesh.png) |
+| ![the raw capture](https://raw.githubusercontent.com/jaycer/splat2glb/main/docs/pig-scan.png) | ![the cleaned cloud](https://raw.githubusercontent.com/jaycer/splat2glb/main/docs/pig-cleaned.png) | ![the model](https://raw.githubusercontent.com/jaycer/splat2glb/main/docs/pig-mesh.png) |
 | 30,555 splats, 663KB `.spz` | 28,057 splats | 3,000 triangles, 30KB GLB |
 
 Same object, same camera, same lights.
